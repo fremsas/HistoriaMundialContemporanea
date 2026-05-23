@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     DECLARACIÓN DEL TIPO DE DOCUMENTO
+     Le indica al navegador que este es un archivo HTML5.
+     Siempre debe ser la primera línea del documento.
+============================================================ -->
+
+<html lang="es">
+<!-- ============================================================
+     ETIQUETA RAÍZ DEL DOCUMENTO HTML
+     - lang="es" indica que el idioma principal es español.
+       Cambia a "en" si tu contenido es en inglés.
+============================================================ -->
+
+<head>
+  <!-- ============================================================
+       SECCIÓN HEAD
+       Contiene metadatos, configuraciones y referencias a recursos.
+       El contenido de este bloque NO se muestra en la página,
+       pero es esencial para el funcionamiento y el SEO.
+  ============================================================ -->
+
+  <!-- Codificación de caracteres: permite mostrar tildes, ñ, etc. -->
+  <meta charset="UTF-8">
+
+  <!-- Hace que la página sea responsiva (se adapta a celulares y tablets) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============================================================
+       TÍTULO DE LA PÁGINA
+       Aparece en la pestaña del navegador y en los resultados de
+       búsqueda de Google. Cambia el texto entre las etiquetas.
+  ============================================================ -->
+  <title> Historia </title>
+
+  <!-- ============================================================
+       ENLACE AL ARCHIVO CSS EXTERNO
+       Cuando estés listo para agregar estilos visuales (colores,
+       fuentes, tamaños, etc.), crea un archivo llamado "styles.css"
+       en la misma carpeta que este HTML y este enlace lo cargará.
+       Por ahora está comentado para que no cause errores.
+  ============================================================ -->
+  <!-- <link rel="stylesheet" href="styles.css"> -->
+<link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================================================
+       ESTILOS INTERNOS MÍNIMOS
+       Solo se incluyen los estilos INDISPENSABLES para que el
+       carrusel y las animaciones de botones funcionen.
+       Cuando crees tu archivo CSS externo, puedes mover todo esto.
+    ============================================================ */
+
+    /* --- Reset básico para que todos los navegadores partan igual --- */
+    * {
+      box-sizing: border-box; /* El padding no desborda los elementos */
+      margin: 0;
+      padding: 0;
+    }
+
+    /* --- Fuente base del body --- */
+    body {
+      font-family: Georgia, serif; /* CAMBIA esta fuente por la que prefieras */
+    }
+
+
+    /* ============================================================
+       ESTILOS DEL CARRUSEL DE IMÁGENES
+       Controlan cómo se muestra y cómo se desliza el carrusel.
+    ============================================================ */
+
+    /* Contenedor externo del carrusel: oculta lo que se sale */
+    .carrusel-contenedor {
+      position: relative;   /* Permite posicionar los botones encima */
+      overflow: hidden;      /* Esconde las diapositivas que no se ven */
+      width: 100%;
+    }
+
+    /* Pista donde van todas las diapositivas una al lado de la otra */
+    .carrusel-pista {
+      display: flex;         /* Alinea las diapositivas en fila horizontal */
+      transition: transform 0.5s ease; /* Animación suave al cambiar de slide */
+    }
+
+    /* Cada diapositiva individual del carrusel */
+    .carrusel-diapositiva {
+      min-width: 100%;       /* Cada slide ocupa todo el ancho */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Imagen dentro de cada diapositiva */
+    .carrusel-diapositiva img {
+      width: 100%;           /* La imagen ocupa todo el ancho disponible */
+      height: auto;          /* La altura se ajusta proporcionalmente */
+      display: block;
+    }
+
+    /* Botón izquierdo del carrusel (flecha anterior) */
+    .carrusel-btn-anterior {
+      position: absolute;   /* Se coloca encima del carrusel */
+      top: 50%;             /* Centrado verticalmente */
+      left: 10px;           /* A 10px del borde izquierdo */
+      transform: translateY(-50%); /* Ajuste fino para centrarlo */
+      background: rgba(0, 0, 0, 0.5); /* Fondo semitransparente negro */
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      z-index: 10;          /* Se muestra encima de las imágenes */
+    }
+
+    /* Botón derecho del carrusel (flecha siguiente) */
+    .carrusel-btn-siguiente {
+      position: absolute;
+      top: 50%;
+      right: 10px;          /* A 10px del borde derecho */
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      z-index: 10;
+    }
+
+    /* Indicadores de puntos debajo del carrusel */
+    .carrusel-indicadores {
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    /* Cada punto individual */
+    .carrusel-punto {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;   /* Lo hace circular */
+      background: #ccc;
+      margin: 0 4px;
+      cursor: pointer;
+    }
+
+    /* El punto del slide activo se ve diferente */
+    .carrusel-punto.activo {
+      background: #555;
+    }
+
+
+    /* ============================================================
+       ANIMACIONES DE LOS BOTONES TIPO IMAGEN
+       Efectos suaves al pasar el cursor (hover) y al hacer clic.
+    ============================================================ */
+
+    /* Estilo base del botón-imagen */
+    .boton-imagen { 
+      display: inline-block;  /* Permite aplicar tamaño y animaciones */
+      cursor: pointer;        /* El cursor cambia a manita */
+      transition:             /* Define QUÉ propiedades animarán y QUÉ tan rápido */
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    /* Efecto al pasar el cursor por encima (hover) */
+    .boton-imagen:hover {
+      transform: scale(1.04);          /* Se agranda un poco (4%) */
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25); /* Sombra más pronunciada */
+      opacity: 0.92;                   /* Ligera transparencia */
+    }
+
+    /* Efecto al hacer clic (active) */
+    .boton-imagen:active {
+      transform: scale(0.97);          /* Se encoge levemente al presionar */
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);  /* Sombra más pequeña */
+      opacity: 0.85;
+    }
+
+    /* La imagen dentro del botón */
+    .boton-imagen img {
+      display: block;   /* Elimina el espacio inferior que tienen las imágenes */
+      width: 100%;      /* Ocupa todo el ancho del botón */
+      height: auto;
+    }
+
+  </style>
+
+</head>
+
+<body>
+<!-- ============================================================
+     INICIO DEL CUERPO DE LA PÁGINA
+     Todo lo que escribas aquí se mostrará en el navegador.
+============================================================ -->
+
+
+  <!-- ==========================================================
+       BARRA DE NAVEGACIÓN / ENCABEZADO SUPERIOR
+       Corresponde a la franja superior del wireframe con líneas
+       horizontales que representan el menú y el logo.
+  =========================================================== -->
+  <header id="encabezado-principal">
+    <!-- ID "encabezado-principal": úsalo para dar estilos CSS después -->
+
+    <!-- Contenedor que agrupa el logo y el menú de navegación -->
+    <div class="encabezado-contenido">
+
+          <!-- OPCIÓN A: Solo texto -->
+          <span class="logo-texto"> Facultad De Estudios Superiores Acatlan (FESA) </span>
+
+          <!-- OPCIÓN B: Imagen de logo (descomenta y ajusta la ruta) -->
+          <!-- <img src="imagenes/logo.png" alt="Logo de Mi Sitio Web" class="logo-imagen"> -->
+      <!-- Fin del logo -->
+
+
+    </div>
+    <!-- Fin del contenido del encabezado -->
+
+  </header>
+  <!-- ========== FIN DEL ENCABEZADO ========== -->
+
+
+  <!-- ==========================================================
+       SECCIÓN PRINCIPAL / HERO
+       Corresponde al bloque de texto con líneas horizontales que
+       aparece justo debajo del encabezado en el wireframe.
+       Es el área principal donde pones tu mensaje más importante.
+  =========================================================== -->
+  <main id="contenido-principal">
+  <!-- <main> le dice al navegador que aquí está el contenido principal -->
+
+    <section id="seccion-hero" class="seccion">
+    <!-- "section" agrupa contenido relacionado temáticamente -->
+    <!-- id="seccion-hero": úsalo para dar estilos o hacer scroll a esta sección -->
+
+      <!-- Contenedor interno para controlar el ancho máximo del contenido -->
+      <div class="seccion-contenedor">
+
+        <!-- ---- TÍTULO PRINCIPAL ---- -->
+        <!-- <h1> es el título más importante de la página (solo uno por página) -->
+        <!-- CAMBIA el texto por tu título principal -->
+        <h1 class="titulo-principal"> Histotia Mundial Contemporanea </h1>
+
+        <!-- ---- SUBTÍTULO ---- -->
+        <!-- <h2> es el segundo nivel de título -->
+        <!-- CAMBIA el texto por tu subtítulo -->
+        <h2 class="subtitulo"> algunos temas sobre historia </h2>
+
+        <!-- ---- PÁRRAFO DE INTRODUCCIÓN ---- -->
+        <!-- CAMBIA el texto por tu descripción o mensaje principal -->
+        <p class="parrafo-intro">
+          En esta pagina podras encontrar breves y sencillas explicaciónes 
+          sobre algunos temas de historia. Al final de cada tema puedes encontrar 
+          un cuestionario para saber cuanto aprendiste.
+        </p>
+
+      </div>
+      <!-- Fin del contenedor de la sección hero -->
+
+    </section>
+    <!-- ========== FIN DE LA SECCIÓN HERO ========== -->
+
+
+    <!-- ========================================================
+         SEPARADOR VISUAL
+         Línea horizontal que divide secciones, como en el wireframe.
+         PUEDES ELIMINAR este elemento si no quieres el separador.
+    ========================================================= -->
+    <hr class="separador">
+
+
+    <!-- ========================================================
+         SECCIÓN DE CONTENIDO CON IMÁGENES
+         Corresponde al bloque de dos columnas del wireframe donde
+         hay rectángulos representando imágenes.
+    ========================================================= -->
+    <section id="seccion-contenido" class="seccion">
+
+      <div class="seccion-contenedor">
+
+        <!-- Título de esta sección -->
+        <!-- CAMBIA el texto por el título de tu sección -->
+        <h2 class="titulo-seccion"> Contenido </h2>
+
+        <!-- ---- CUADRÍCULA DE DOS COLUMNAS ---- -->
+        <!-- Contiene tarjetas de imagen + texto, como los rectángulos del wireframe -->
+        <div class="cuadricula-contenido">
+
+          <!-- ---- TARJETA 1 ---- -->
+          <div class="tarjeta" id="tarjeta-1">
+
+            <!-- Imagen de la tarjeta -->
+            <!-- CAMBIA "imagenes/imagen-1.jpg" por la ruta de tu imagen -->
+            <!-- CAMBIA el texto del atributo alt (descripción de la imagen para accesibilidad) -->
+            <img
+              src="Imagenes/fuentes-de-la-historia.jpg"
+              alt="FUENTES TRADICIONALES Y MODERNAS"
+              class="tarjeta-imagen"
+            >
+
+            <!-- Texto de la tarjeta -->
+            <div class="tarjeta-texto">
+              <!-- CAMBIA los textos de título y descripción -->
+              <h3 class="tarjeta-titulo">La investigación documental de fuentes históricas</h3>
+              <p class="tarjeta-descripcion">
+                En esta sección podras encontrar información sobre las fuentes históricas, como lo son las primarias, secundarias, estudio de 
+                las fuentes, entre otros temas.
+              </p>
+            </div>
+
+          </div>
+          <!-- ========== FIN TARJETA 1 ========== -->
+
+          <!-- ---- TARJETA 2 ---- -->
+          <div class="tarjeta" id="tarjeta-2">
+
+            <!-- CAMBIA "imagenes/imagen-2.jpg" por la ruta de tu imagen -->
+            <img
+              src="Imagenes/Img primera/descarga primera g.jpg"
+              alt="Descripción de la imagen 2"
+              class="tarjeta-imagen"
+            >
+
+            <div class="tarjeta-texto">
+              <h3 class="tarjeta-titulo">Primera Guerra Mundial</h3>
+              <p class="tarjeta-descripcion">
+                En este apartado puedes encontrar desde las consecuencias hasta el desarrollo de la primera guerra mundial
+              </p>
+            </div>
+
+          </div>
+          <!-- ========== FIN TARJETA 2 ========== -->
+
+          <!-- AGREGA MÁS TARJETAS COPIANDO EL BLOQUE "TARJETA" SI LAS NECESITAS -->
+           <div class="tarjeta" id="tarjeta-3">
+
+            <!-- CAMBIA "imagenes/imagen-2.jpg" por la ruta de tu imagen -->
+            <img
+              src="Imagenes/img segunda/descarga seguynda guerr.jpg"
+              alt="Descripción de la imagen 2"
+              class="tarjeta-imagen"
+            >
+           <div class="tarjeta-texto">
+              <h3 class="tarjeta-titulo">Segunda Guerra Mundial</h3>
+              <p class="tarjeta-descripcion">
+                En este apartado puedes encontrar desde las consecuencias hasta el desarrollo de la segunda guerra mundial,
+                entre otros datos curiosos. 
+              </p>
+            </div>
+          
+        </div>
+        <!-- Fin de la cuadrícula de contenido -->
+
+      </div>
+      <!-- Fin del contenedor de la sección -->
+
+    </section>
+    <!-- ========== FIN DE LA SECCIÓN DE CONTENIDO CON IMÁGENES ========== -->
+
+
+    <!-- ========================================================
+         SEPARADOR VISUAL
+    ========================================================= -->
+    <hr class="separador">
+
+
+    <!-- ========================================================
+         SECCIÓN DEL CARRUSEL DE IMÁGENES
+         Un carrusel deslizable con flechas y puntos indicadores.
+    ========================================================= -->
+    <section id="seccion-carrusel" class="seccion">
+
+      <div class="seccion-contenedor">
+
+        <!-- Título de la sección del carrusel -->
+        <!-- CAMBIA el texto por el título que desees -->
+        <h2 class="titulo-seccion">Imagenes </h2>
+
+        <!-- ---- CONTENEDOR PRINCIPAL DEL CARRUSEL ---- -->
+        <div class="carrusel-contenedor" id="carrusel-principal">
+
+          <!-- ---- PISTA DESLIZABLE DEL CARRUSEL ---- -->
+          <!-- Aquí van todas las diapositivas; se moverán horizontalmente -->
+          <div class="carrusel-pista" id="carrusel-pista">
+
+            <!-- ==== DIAPOSITIVA 1 ==== -->
+            <div class="carrusel-diapositiva">
+              <!-- CAMBIA "imagenes/carrusel-1.jpg" por tu imagen -->
+              <!-- CAMBIA el texto del alt por la descripción de tu imagen -->
+              <img
+                src="Imagenes/Carrusel/perrito en guerra.jpg"
+                alt="Descripción de la primera imagen del carrusel"
+              >
+            </div>
+
+            <!-- ==== DIAPOSITIVA 2 ==== -->
+            <div class="carrusel-diapositiva">
+              <!-- CAMBIA "imagenes/carrusel-2.jpg" por tu imagen -->
+              <img
+                src="Imagenes/Carrusel/gato con bandera de unio.jpg"
+                alt="Descripción de la segunda imagen del carrusel"
+              >
+            </div>
+
+            <!-- ==== DIAPOSITIVA 3 ==== -->
+            <div class="carrusel-diapositiva">
+              <!-- CAMBIA "imagenes/carrusel-3.jpg" por tu imagen -->
+              <img
+                src="Imagenes/Carrusel/karls max gato.jpg"
+                alt="Descripción de la tercera imagen del carrusel"
+              >
+            </div>
+
+            <!--
+              AGREGA MÁS DIAPOSITIVAS COPIANDO ESTE BLOQUE:
+
+              <div class="carrusel-diapositiva">
+                <img src="imagenes/carrusel-4.jpg" alt="Descripción imagen 4">
+              </div>
+
+              Recuerda que si agregas más slides, debes agregar también
+              un punto más en la sección de indicadores debajo.
+            -->
+
+          </div>
+          <!-- Fin de la pista del carrusel -->
+
+          <!-- ---- BOTÓN ANTERIOR (flecha izquierda) ---- -->
+          <!-- Al hacer clic va a la diapositiva anterior -->
+          <button
+            class="carrusel-btn-anterior"
+            id="btn-anterior"
+            aria-label="Diapositiva anterior"
+            onclick="moverCarrusel(-1)"
+          >
+            &#8249; <!-- Este es el símbolo "‹" (flecha izquierda) -->
+          </button>
+
+          <!-- ---- BOTÓN SIGUIENTE (flecha derecha) ---- -->
+          <!-- Al hacer clic va a la siguiente diapositiva -->
+          <button
+            class="carrusel-btn-siguiente"
+            id="btn-siguiente"
+            aria-label="Siguiente diapositiva"
+            onclick="moverCarrusel(1)"
+          >
+            &#8250; <!-- Este es el símbolo "›" (flecha derecha) -->
+          </button>
+
+        </div>
+        <!-- Fin del contenedor del carrusel -->
+
+        <!-- ---- PUNTOS INDICADORES DEL CARRUSEL ---- -->
+        <!-- Muestran en qué diapositiva estás y permiten saltar directamente -->
+        <div class="carrusel-indicadores" id="carrusel-indicadores">
+
+          <!-- Cada span es un punto; el número en onclick() indica el slide (empieza en 0) -->
+          <span class="carrusel-punto activo" onclick="irADiapositiva(0)"></span>
+          <!-- Punto 1: corresponde a la Diapositiva 1 -->
+
+          <span class="carrusel-punto" onclick="irADiapositiva(1)"></span>
+          <!-- Punto 2: corresponde a la Diapositiva 2 -->
+
+          <span class="carrusel-punto" onclick="irADiapositiva(2)"></span>
+          <!-- Punto 3: corresponde a la Diapositiva 3 -->
+
+          <!--
+            AGREGA MÁS PUNTOS SI AGREGASTE MÁS DIAPOSITIVAS:
+            <span class="carrusel-punto" onclick="irADiapositiva(3)"></span>
+          -->
+
+        </div>
+        <!-- Fin de los indicadores del carrusel -->
+
+      </div>
+      <!-- Fin del contenedor de la sección carrusel -->
+
+    </section>
+    <!-- ========== FIN DE LA SECCIÓN DEL CARRUSEL ========== -->
+
+
+    <!-- ========================================================
+         SEPARADOR VISUAL
+    ========================================================= -->
+    <hr class="separador">
+
+
+    <!-- ========================================================
+         SECCIÓN DE LOS 3 BOTONES TIPO IMAGEN
+         Corresponde a los 3 rectángulos de la parte inferior del
+         wireframe (2 en la fila superior, 1 centrado abajo).
+         Cada botón lleva a una página diferente.
+    ========================================================= -->
+    <section id="seccion-botones-imagen" class="seccion">
+
+      <div class="seccion-contenedor">
+
+        <!-- Título de la sección de botones -->
+        <!-- CAMBIA o ELIMINA este título si no lo necesitas -->
+        <h2 class="titulo-seccion">Ingresa al tema que quieres conocer</h2>
+
+        <!-- ---- CUADRÍCULA DE BOTONES IMAGEN ---- -->
+        <!-- Contiene los 3 botones con imagen disposición: 2 arriba, 1 abajo centrado -->
+        <div class="botones-imagen-cuadricula">
+
+          <!-- ============================================================
+               BOTÓN IMAGEN 1
+               - CAMBIA href="pagina-1.html" por el enlace de tu página
+               - CAMBIA src="imagenes/boton-1.jpg" por tu imagen
+               - CAMBIA el alt por una descripción de la imagen
+               - CAMBIA el texto del <span> por el texto del botón
+          ============================================================ -->
+          <a href="fuentes.html" class="boton-imagen" id="boton-img-1">
+            <!-- ▲ CAMBIA "pagina-1.html" por el enlace real de tu primera página -->
+
+            <img
+              src="Imagenes/fuentes-de-la-historia.jpg"
+              alt="FUENTES TRADICIONALES Y MODERNAS"
+              <!-- ▲ CAMBIA src por la ruta de tu imagen para el botón 1 -->
+              <!-- ▲ CAMBIA alt por una descripción accesible de la imagen -->
+            >
+
+            <!-- Etiqueta de texto opcional encima/debajo de la imagen -->
+            <!-- ELIMINA el <span> si no quieres texto en el botón -->
+            <span class="boton-imagen-etiqueta">La investigación documental de fuentes históricas</span>
+            <!-- ▲ CAMBIA "Sección 1" por el nombre de tu página o categoría -->
+
+          </a>
+          <!-- ========== FIN BOTÓN IMAGEN 1 ========== -->
+
+          <!-- ============================================================
+               BOTÓN IMAGEN 2
+               - CAMBIA href="pagina-2.html" por el enlace de tu página
+               - CAMBIA src="imagenes/boton-2.jpg" por tu imagen
+          ============================================================ -->
+          <a href="primera.html" class="boton-imagen" id="boton-img-2">
+            <!-- ▲ CAMBIA "pagina-2.html" por el enlace real de tu segunda página -->
+
+            <img
+              src="Imagenes/Img primera/descarga primera g.jpg"
+              alt="Ir a la segunda sección"
+              <!-- ▲ CAMBIA src por la ruta de tu imagen para el botón 2 -->
+            >
+
+            <span class="boton-imagen-etiqueta">Primera Guerra Mundial</span>
+            <!-- ▲ CAMBIA "Sección 2" por el nombre de tu página o categoría -->
+
+          </a>
+          <!-- ========== FIN BOTÓN IMAGEN 2 ========== -->
+
+          <!-- ============================================================
+               BOTÓN IMAGEN 3
+               - Está centrado debajo de los dos botones anteriores
+               - CAMBIA href="pagina-3.html" por el enlace de tu página
+               - CAMBIA src="imagenes/boton-3.jpg" por tu imagen
+          ============================================================ -->
+          <a href="segunda.html" class="boton-imagen boton-imagen-centrado" id="boton-img-3">
+            <!-- ▲ CAMBIA "pagina-3.html" por el enlace real de tu tercera página -->
+            <!-- La clase "boton-imagen-centrado" lo centra debajo de los dos anteriores -->
+
+            <img
+              src="Imagenes/img segunda/descarga seguynda guerr.jpg"
+              alt="Ir a la tercera sección"
+              <!-- ▲ CAMBIA src por la ruta de tu imagen para el botón 3 -->
+            >
+
+            <span class="boton-imagen-etiqueta">Segunda Guerra Mundial</span>
+            <!-- ▲ CAMBIA "Sección 3" por el nombre de tu página o categoría -->
+
+          </a>
+          <!-- ========== FIN BOTÓN IMAGEN 3 ========== -->
+
+        </div>
+        <!-- Fin de la cuadrícula de botones imagen -->
+
+      </div>
+      <!-- Fin del contenedor de la sección -->
+
+    </section>
+    <!-- ========== FIN DE LA SECCIÓN DE BOTONES IMAGEN ========== -->
+
+  </main>
+  <!-- ========== FIN DEL CONTENIDO PRINCIPAL ========== -->
+
+
+  <!-- ==========================================================
+       PIE DE PÁGINA / FOOTER
+       Aparece al fondo de todas las páginas.
+       Contiene información de contacto, redes sociales, créditos, etc.
+  =========================================================== -->
+  <footer id="pie-de-pagina">
+
+    <div class="footer-contenedor">
+
+      <!-- ---- INFORMACIÓN DE CONTACTO ---- -->
+      <!-- CAMBIA los datos por los reales de tu negocio -->
+      <div class="footer-contacto">
+        <p>📧 426105336@pcpuma.acatlan.unam.mx</p>
+        <!-- ▲ CAMBIA por tu email real -->
+
+        <p>📍 FES Acatlan </p>
+        <!-- ▲ CAMBIA por tu dirección real -->
+      </div>
+
+      <!-- ---- ENLACES DE REDES SOCIALES ---- -->
+      <!-- CAMBIA los href por los enlaces reales de tus redes -->
+      <!-- ELIMINA los que no uses -->
+    
+
+      <!-- ---- CRÉDITOS DE DERECHOS ---- -->
+      <!-- CAMBIA el año y el nombre del negocio -->
+      <p class="footer-creditos">
+        &copy; 2026 Fernanda Mendez.Todos los derechos reservados.
+        <!-- &copy; es el símbolo © -->
+        <!-- CAMBIA 2026 por el año actual y "Mi Sitio Web" por tu nombre -->
+      </p>
+
+    </div>
+    <!-- Fin del contenedor del footer -->
+
+  </footer>
+  <!-- ========== FIN DEL PIE DE PÁGINA ========== -->
+
+
+  <!-- ==========================================================
+       JAVASCRIPT DEL CARRUSEL
+       Este bloque de código hace que el carrusel funcione.
+       NO es necesario entenderlo para usarlo; solo asegúrate de
+       que esté al final del <body>, justo antes de </body>.
+  =========================================================== -->
+  <script>
+
+    // ============================================================
+    // VARIABLES DEL CARRUSEL
+    // Almacenan el estado actual del carrusel.
+    // ============================================================
+
+    // Guarda el índice (número) de la diapositiva que se muestra actualmente.
+    // Empieza en 0 porque los arrays en JavaScript empiezan desde 0.
+    let diapositivaActual = 0;
+
+    // Obtiene el elemento HTML de la pista del carrusel del DOM
+    const pista = document.getElementById('carrusel-pista');
+
+    // Obtiene todos los puntos indicadores del DOM como una lista
+    const puntos = document.querySelectorAll('.carrusel-punto');
+
+    // Calcula cuántas diapositivas hay en total
+    const totalDiapositivas = document.querySelectorAll('.carrusel-diapositiva').length;
+
+
+    // ============================================================
+    // FUNCIÓN: moverCarrusel(direccion)
+    // Mueve el carrusel hacia adelante (+1) o hacia atrás (-1).
+    // Se llama con los botones de flecha del carrusel.
+    // ============================================================
+    function moverCarrusel(direccion) {
+      // Suma la dirección al índice actual para calcular el nuevo slide
+      diapositivaActual += direccion;
+
+      // Si pasa del último slide, regresa al primero (efecto cíclico)
+      if (diapositivaActual >= totalDiapositivas) {
+        diapositivaActual = 0;
+      }
+
+      // Si va antes del primero, salta al último (efecto cíclico inverso)
+      if (diapositivaActual < 0) {
+        diapositivaActual = totalDiapositivas - 1;
+      }
+
+      // Aplica el desplazamiento horizontal para mostrar la diapositiva correcta
+      actualizarCarrusel();
+    }
+
+
+    // ============================================================
+    // FUNCIÓN: irADiapositiva(indice)
+    // Salta directamente a una diapositiva específica al hacer clic
+    // en uno de los puntos indicadores.
+    // ============================================================
+    function irADiapositiva(indice) {
+      diapositivaActual = indice; // Establece el índice de la diapositiva
+      actualizarCarrusel();       // Actualiza la vista del carrusel
+    }
+
+
+    // ============================================================
+    // FUNCIÓN: actualizarCarrusel()
+    // Mueve la pista visualmente y actualiza el punto activo.
+    // Es llamada por moverCarrusel() e irADiapositiva().
+    // ============================================================
+    function actualizarCarrusel() {
+      // Mueve la pista: desplaza horizontalmente según el slide actual
+      // Ejemplo: slide 0 → 0%, slide 1 → -100%, slide 2 → -200%
+      pista.style.transform = `translateX(-${diapositivaActual * 100}%)`;
+
+      // Actualiza los puntos indicadores: quita "activo" de todos
+      // y lo agrega solo al punto del slide actual
+      puntos.forEach(function(punto, indice) {
+        if (indice === diapositivaActual) {
+          punto.classList.add('activo');    // Marca el punto actual
+        } else {
+          punto.classList.remove('activo'); // Desmarca los demás
+        }
+      });
+    }
+
+
+    // ============================================================
+    // AVANCE AUTOMÁTICO DEL CARRUSEL (Autoplay)
+    // Cambia de diapositiva cada 4 segundos automáticamente.
+    // CAMBIA 4000 para ajustar el tiempo (en milisegundos):
+    //   - 3000 = 3 segundos
+    //   - 5000 = 5 segundos
+    // Para DESACTIVAR el autoplay, comenta o elimina estas líneas:
+    // ============================================================
+    setInterval(function() {
+      moverCarrusel(1); // Avanza una diapositiva hacia adelante
+    }, 4000);
+    // ▲ CAMBIA 4000 por el tiempo que quieras entre slides
+
+  </script>
+  <!-- ========== FIN DEL JAVASCRIPT DEL CARRUSEL ========== -->
+
+
+</body>
+<!-- ========== FIN DEL CUERPO ========== -->
+
+</html>
+<!-- ========== FIN DEL DOCUMENTO HTML ========== -->

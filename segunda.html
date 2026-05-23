@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     DECLARACIÓN DEL TIPO DE DOCUMENTO
+     Siempre debe ser la primera línea. Le dice al navegador
+     que este archivo usa el estándar HTML5.
+============================================================ -->
+
+<html lang="es">
+<!-- ============================================================
+     ETIQUETA RAÍZ DEL DOCUMENTO
+     lang="es" indica que el contenido está en español.
+     Cambia a "en" si tu contenido es en inglés.
+============================================================ -->
+
+<head>
+  <!-- ============================================================
+       SECCIÓN HEAD
+       No se muestra visualmente. Contiene configuraciones,
+       metadatos y referencias a recursos externos.
+  ============================================================ -->
+
+  <!-- Codificación de caracteres: permite tildes, ñ y caracteres especiales -->
+  <meta charset="UTF-8">
+
+  <!-- ============================================================
+       VIEWPORT — COMPATIBILIDAD CON DISPOSITIVOS MÓVILES
+       Esta línea hace que la página se vea correctamente en
+       celulares, tablets y pantallas de distinto tamaño.
+       NO la elimines; es esencial para diseño responsivo.
+  ============================================================ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Meta descripción para motores de búsqueda (Google, Bing, etc.) -->
+  <!-- CAMBIA el contenido de "content" por la descripción real de tu página -->
+  <meta name="description" content="Historia Mundial">
+
+  <!-- ============================================================
+       FAVICON
+       Pequeño ícono que aparece en la pestaña del navegador.
+       CAMBIA "imagenes/favicon.ico" por la ruta de tu ícono.
+       Si no tienes favicon aún, puedes dejar esta línea comentada.
+  ============================================================ -->
+  <!-- <link rel="icon" type="image/x-icon" href="imagenes/favicon.ico"> -->
+
+  <!-- ============================================================
+       TÍTULO DE LA PÁGINA
+       Aparece en la pestaña del navegador y en Google.
+       CAMBIA el texto entre las etiquetas <title></title>.
+  ============================================================ -->
+  <title>Fuentes</title>
+
+  <!-- ============================================================
+       ENLACE AL ARCHIVO CSS EXTERNO
+       Cuando tengas tu archivo de estilos listo, descomenta
+       esta línea. El archivo "styles.css" debe estar en la
+       misma carpeta que este HTML.
+  ============================================================ -->
+  <!-- <link rel="stylesheet" href="styles.css"> -->
+<link rel="stylesheet" href="segunda.css">
+  <style>
+    /* ============================================================
+       ESTILOS MÍNIMOS INTERNOS
+       Solo los estrictamente necesarios para que el carrusel
+       funcione y los botones tengan animaciones.
+       Al crear tu CSS externo, mueve todo esto allá.
+    ============================================================ */
+
+    /* --- Reset básico: normaliza el comportamiento en todos los navegadores --- */
+    * {
+      box-sizing: border-box; /* El padding no desborda el ancho del elemento */
+      margin: 0;
+      padding: 0;
+    }
+
+    /* --- Fuente base del cuerpo de la página --- */
+    /* CAMBIA la fuente por la que prefieras usar en tu diseño */
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+
+   
+    /* ============================================================
+       CARRUSEL DE IMÁGENES
+       Controla el desplazamiento horizontal de las diapositivas.
+    ============================================================ */
+
+    /* Contenedor externo: recorta lo que se sale del área visible */
+    .carrusel-contenedor {
+      position: relative;  /* Permite posicionar las flechas encima */
+      overflow: hidden;    /* Esconde los slides que no están activos */
+      width: 100%;
+    }
+
+    /* Pista horizontal donde viven todas las diapositivas */
+    .carrusel-pista {
+      display: flex;                    /* Alinea slides en fila */
+      transition: transform 0.5s ease; /* Animación suave al cambiar slide */
+    }
+
+    /* Cada diapositiva individual */
+    .carrusel-diapositiva {
+      min-width: 100%;     /* Cada slide ocupa el 100% del ancho */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Imagen dentro del slide */
+    .carrusel-diapositiva img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Botón flecha izquierda (anterior) */
+    .carrusel-btn-anterior {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.8);
+      border: 1px solid #aaa;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 1.4rem;
+      z-index: 10;
+      transition: background 0.2s ease; /* Animación suave al hover */
+    }
+    .carrusel-btn-anterior:hover {
+      background: rgba(255,255,255,1);
+    }
+
+    /* Botón flecha derecha (siguiente) */
+    .carrusel-btn-siguiente {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.8);
+      border: 1px solid #aaa;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 1.4rem;
+      z-index: 10;
+      transition: background 0.2s ease;
+    }
+    .carrusel-btn-siguiente:hover {
+      background: rgba(255,255,255,1);
+    }
+
+    /* Contenedor de los puntos indicadores */
+    .carrusel-indicadores {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    /* Cada punto circular */
+    .carrusel-punto {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #bbb;
+      margin: 0 5px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    /* El punto del slide activo se resalta */
+    .carrusel-punto.activo {
+      background: #333;
+    }
+
+
+    /* ============================================================
+       ANIMACIONES DE BOTONES (no tipo imagen)
+       Efectos al pasar el cursor (hover) y al hacer clic (active).
+    ============================================================ */
+
+    /* Estilo base compartido por todos los botones animados */
+    .btn {
+      display: inline-block;
+      cursor: pointer;
+      border: 2px solid #333;      /* Borde visible sin CSS externo */
+      padding: 10px 22px;
+      text-decoration: none;       /* Quita el subrayado del enlace */
+      font-size: 1rem;
+      background: transparent;
+      color: #333;
+      transition:                  /* Define las propiedades que animarán */
+        background    0.22s ease,
+        color         0.22s ease,
+        transform     0.18s ease,
+        box-shadow    0.18s ease;
+    }
+
+    /* Efecto al pasar el cursor: se rellena de color oscuro */
+    .btn:hover {
+      background: #333;
+      color: #fff;
+      transform: translateY(-2px);             /* Sube 2px */
+      box-shadow: 0 5px 16px rgba(0,0,0,0.18); /* Sombra suave */
+    }
+
+    /* Efecto al hacer clic: baja y pierde sombra */
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    /* Variante especial: botón principal (CTA del hero) */
+    .btn-cta {
+      border-radius: 999px;        /* Forma de píldora */
+      border-color: #fff;
+      color: #fff;
+    }
+    .btn-cta:hover {
+      background: #fff;
+      color: #111;
+    }
+
+    /* Botón "Regresar al inicio" — ligeramente diferente para destacarlo */
+    .btn-regresar {
+      border-color: #555;
+      color: #555;
+    }
+    .btn-regresar:hover {
+      background: #555;
+      color: #fff;
+    }
+
+
+    /* ============================================================
+       HOVER STATE DEL HIPERVÍNCULO EN SECCIÓN DE TEXTO
+       Resalta el texto enlazado al pasar el cursor, como en el wireframe.
+    ============================================================ */
+    .texto-enlace {
+      text-decoration: underline;
+      color: inherit;              /* Hereda el color del texto padre */
+      background: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+      border-radius: 2px;
+      padding: 0 2px;
+    }
+
+    /* Al pasar el cursor, fondo oscuro resalta el texto (efecto "hover state") */
+    .texto-enlace:hover {
+      background: #333;
+      color: #fff;
+      text-decoration: none;
+    }
+
+  </style>
+
+</head>
+
+<body>
+<!-- ============================================================
+     INICIO DEL CUERPO DE LA PÁGINA
+     Todo lo que escribas aquí se mostrará visualmente.
+============================================================ -->
+
+
+  <!-- ==========================================================
+       ENCABEZADO PRINCIPAL (HEADER)
+       Contiene el logo, menú de navegación, dropdown y hamburger.
+       Se corresponde con la franja superior del wireframe.
+  =========================================================== -->
+     
+
+  <!-- ==========================================================
+       SECCIÓN HERO
+       La imagen grande de fondo con texto CTA y botón.
+       Corresponde al bloque de ondas grises + texto del wireframe.
+  =========================================================== -->
+  <section id="seccion-hero" class="seccion-hero">
+
+    <!-- ---- IMAGEN DE FONDO DEL HERO ---- -->
+    <!-- OPCIÓN A: Imagen como etiqueta <img> (más accesible) -->
+    <!-- CAMBIA src por la ruta de tu imagen de fondo del hero -->
+    <!-- CAMBIA alt por una descripción de la imagen -->
+    <div class="hero-imagen-contenedor">
+      <img
+        src="Imagenes/img segunda/segunda-guerra-mundial-2722020 ptin.webp"
+        alt="Imagen principal del hero"
+        class="hero-imagen"
+      >
+      <!-- ▲ CAMBIA "imagenes/hero-fondo.jpg" por tu imagen -->
+    </div>
+
+    <!-- ---- CONTENIDO SUPERPUESTO AL HERO ---- -->
+    <!-- Este div va encima de la imagen de fondo -->
+    <div class="hero-contenido">
+
+      <!-- Llamada a la acción (CTA) — el texto grande en cursiva del wireframe -->
+      <!-- CAMBIA el texto por tu mensaje principal -->
+      <p class="hero-cta-texto">
+        <em>Segunda Guerra Mundial </em>
+        <!-- <em> aplica énfasis/cursiva; CAMBIA el texto -->
+      </p>
+
+    </div>
+    <!-- Fin del contenido del hero -->
+
+  </section>
+  <!-- ========== FIN DE LA SECCIÓN HERO ========== -->
+
+
+  <!-- ==========================================================
+       CUERPO PRINCIPAL DE LA PÁGINA (MAIN)
+       Todo el contenido debajo del hero va dentro de <main>.
+  =========================================================== -->
+  <main id="contenido-principal">
+
+
+    <!-- ========================================================
+         SECCIÓN: CARRUSEL + SIDEBAR (dos columnas)
+         Izquierda: carrusel de imágenes.
+         Derecha: sidebar con artículos recientes.
+         Corresponde al bloque de dos columnas del wireframe.
+    ========================================================= -->
+    <section id="seccion-carrusel-sidebar" class="seccion">
+
+      <!-- Contenedor de dos columnas (carrusel + sidebar) -->
+      <div class="columnas-dos">
+      <!-- En CSS usarás display: flex o grid en este div -->
+
+        <!-- ============================================================
+             COLUMNA IZQUIERDA: CARRUSEL DE IMÁGENES
+        ============================================================ -->
+        <div class="columna-carrusel">
+
+          <!-- Contenedor principal del carrusel -->
+          <div class="carrusel-contenedor" id="carrusel-principal">
+
+            <!-- Pista deslizable del carrusel -->
+            <div class="carrusel-pista" id="carrusel-pista">
+
+              <!-- ==== DIAPOSITIVA 1 ==== -->
+              <div class="carrusel-diapositiva">
+                <!-- CAMBIA src por tu imagen del carrusel 1 -->
+                <!-- CAMBIA alt por la descripción de la imagen -->
+                <img
+                  src="Imagenes/img segunda/principal.jpg"
+                  alt="Descripción de la primera imagen del carrusel"
+                >
+              </div>
+
+              <!-- ==== DIAPOSITIVA 2 ==== -->
+              <div class="carrusel-diapositiva">
+                <!-- CAMBIA src por tu imagen del carrusel 2 -->
+                <img
+                  src="Imagenes/img segunda/https___ep01.epimg.net_cultura_imagenes_2018_02_28_actualidad_1519832097_149422_1519901581_noticia_fotograma hh.avif"
+                  alt="Descripción de la segunda imagen del carrusel"
+                >
+              </div>
+
+              <!-- ==== DIAPOSITIVA 3 ==== -->
+              <div class="carrusel-diapositiva">
+                <!-- CAMBIA src por tu imagen del carrusel 3 -->
+                <img
+                  src="Imagenes/img segunda/principal.webp"
+                  alt="Descripción de la tercera imagen del carrusel"
+                >
+              </div>
+
+              <!--
+                AGREGA MÁS DIAPOSITIVAS COPIANDO ESTE BLOQUE:
+
+                <div class="carrusel-diapositiva">
+                  <img src="imagenes/carrusel-4.jpg" alt="Imagen 4">
+                </div>
+
+                Recuerda también agregar un punto indicador abajo.
+              -->
+
+            </div>
+            <!-- Fin de la pista del carrusel -->
+
+            <!-- Flecha izquierda (diapositiva anterior) -->
+            <button
+              class="carrusel-btn-anterior"
+              aria-label="Diapositiva anterior"
+              onclick="moverCarrusel(-1)"
+            >
+              &#8249; <!-- Símbolo ‹ -->
+            </button>
+
+            <!-- Flecha derecha (diapositiva siguiente) -->
+            <button
+              class="carrusel-btn-siguiente"
+              aria-label="Siguiente diapositiva"
+              onclick="moverCarrusel(1)"
+            >
+              &#8250; <!-- Símbolo › -->
+            </button>
+
+          </div>
+          <!-- Fin del contenedor del carrusel -->
+
+          <!-- Puntos indicadores del carrusel -->
+          <div class="carrusel-indicadores" id="carrusel-indicadores">
+
+            <span class="carrusel-punto activo" onclick="irADiapositiva(0)"></span>
+            <!-- ▲ Punto 1: corresponde a la Diapositiva 1 -->
+
+            <span class="carrusel-punto" onclick="irADiapositiva(1)"></span>
+            <!-- ▲ Punto 2: corresponde a la Diapositiva 2 -->
+
+            <span class="carrusel-punto" onclick="irADiapositiva(2)"></span>
+            <!-- ▲ Punto 3: corresponde a la Diapositiva 3 -->
+
+            <!--
+              AGREGA MÁS PUNTOS SI TIENES MÁS DIAPOSITIVAS:
+              <span class="carrusel-punto" onclick="irADiapositiva(3)"></span>
+            -->
+
+          </div>
+          <!-- Fin de los indicadores -->
+
+        </div>
+        <!-- ========== FIN DE LA COLUMNA DEL CARRUSEL ========== -->
+
+
+        <!-- ============================================================
+             COLUMNA DERECHA: SIDEBAR CON ARTÍCULOS RECIENTES
+        ============================================================ -->
+        <aside class="sidebar" id="sidebar-articulos">
+        <!-- <aside> es semántico: indica contenido secundario o complementario -->
+
+          <!-- Título del sidebar -->
+          <!-- CAMBIA "Recent Articles" por el título que necesites -->
+          <h3 class="sidebar-titulo">Articulos que te pueden interesar</h3>
+
+          <!-- ---- LISTA DE ARTÍCULOS RECIENTES ---- -->
+          <ul class="sidebar-lista">
+
+            <!-- ---- Artículo 1 ---- -->
+            <li class="sidebar-articulo">
+              <!-- CAMBIA "articulo-1.html" por el enlace del artículo -->
+              <!-- CAMBIA el texto por el título de tu artículo -->
+              <a href="https://encyclopedia.ushmm.org/content/es/article/world-war-ii-in-depth" class="sidebar-enlace" target="_blank" rel="noopener noreferrer">
+               La Segunda Guerra Mundial a profundidad
+              </a>
+
+              <!-- ▲ CAMBIA el href y el texto del artículo 1 -->
+            </li>
+
+            <!-- ---- Artículo 2 ---- -->
+            <li class="sidebar-articulo">
+              <a href="https://www.britannica.com/event/World-War-II" class="sidebar-enlace" target="_blank" rel="noopener noreferrer">
+               Segunda Guerra Mundial
+              </a>
+              <!-- ▲ CAMBIA el href y el texto del artículo 2 -->
+            </li>
+
+            <!-- ---- Artículo 3 ---- -->
+            <li class="sidebar-articulo">
+              <a href="https://www.britannica.com/event/World-War-II/Human-and-material-cost" class="sidebar-enlace" target="_blank" rel="noopener noreferrer">
+                Coste humano y material
+              </a>
+              <!-- ▲ CAMBIA el href y el texto del artículo 3 -->
+            </li>
+
+            <!-- AGREGA MÁS ARTÍCULOS COPIANDO UN BLOQUE <li> -->
+
+          </ul>
+          <!-- Fin de la lista de artículos -->
+
+        </aside>
+        <!-- ========== FIN DEL SIDEBAR ========== -->
+
+      </div>
+      <!-- Fin del contenedor de dos columnas -->
+
+    </section>
+    <!-- ========== FIN DE LA SECCIÓN CARRUSEL + SIDEBAR ========== -->
+
+
+    <!-- ========================================================
+         SECCIÓN DE TEXTO CON HIPERVÍNCULO Y HOVER STATE
+         Corresponde al bloque "Lorem Ipsum" del wireframe.
+         Incluye un enlace con efecto hover resaltado.
+    ========================================================= -->
+    <section id="seccion-texto" class="seccion">
+
+      <div class="seccion-contenedor">
+
+        <!-- Título de la sección de texto -->
+        <!-- CAMBIA el texto por el título de tu sección -->
+        <h2 class="titulo-seccion"> Introducción </h2>
+
+        <!-- ---- PÁRRAFO 1 con hipervínculo y hover state ---- -->
+        <!-- CAMBIA todo el texto del párrafo por tu contenido -->
+        <p class="parrafo">
+          La Segunda Guerra Mundial fue un conflicto bélico mundial desarrollado entre 1939 y 1945. Es considerada la guerra más destructiva de la historia debido a la enorme cantidad de países involucrados, las pérdidas humanas y el impacto económico y social que dejó. Sus principales causas fueron las consecuencias de la Primera Guerra Mundial, la crisis económica de 1929 y el surgimiento de gobiernos totalitarios como el nazismo en Alemania y el fascismo en Italia.
+
+Durante esta guerra ocurrieron hechos históricos de gran impacto, como el Holocausto, las bombas atómicas sobre Hiroshima y Nagasaki y el fortalecimiento de Estados Unidos y la Unión Soviética como potencias mundiales. Además, después del conflicto se creó la Organización de las Naciones Unidas (ONU) para intentar mantener la paz internacional.
+
+La importancia de estudiar la Segunda Guerra Mundial radica en comprender las consecuencias del extremismo político, la discriminación y los conflictos internacionales. También permite analizar cómo este acontecimiento transformó la política, la economía y las relaciones internacionales del mundo contemporáneo.
+
+          <!-- ---- HIPERVÍNCULO CON HOVER STATE ---- -->
+          <!-- Este enlace tiene efecto visual al pasar el cursor, como en el wireframe -->
+          <!-- CAMBIA "pagina-enlace.html" por la URL de destino -->
+          <!-- CAMBIA "commodo consequat" por el texto de tu enlace -->
+          <!-- ▲ CAMBIA el href y el texto resaltado del hipervínculo -->
+        </p>
+
+        
+    <!-- ========== FIN DE LA SECCIÓN DE TEXTO ========== -->
+
+
+    <!-- ========================================================
+         SECCIÓN DE TARJETAS (CARDS)
+         Tres tarjetas en fila con imagen arriba y texto abajo.
+         Corresponde a los 3 rectángulos inferiores del wireframe.
+    ========================================================= -->
+   <section id="seccion-cards" class="seccion">
+
+      <div class="seccion-contenedor">
+
+        <h2 class="titulo-seccion">Información</h2>
+
+        <div class="cards-cuadricula">
+
+          <article class="card" id="card-1">
+            <div class="card-imagen-contenedor">
+              <img
+                src="Imagenes/img segunda/https___ep01.epimg.net_cultura_imagenes_2018_02_28_actualidad_1519832097_149422_1519901581_noticia_fotograma hh.avif"
+                alt="Descripción de la imagen de la tarjeta 1"
+                class="card-imagen"
+              >
+            </div>
+
+            <div class="card-contenido">
+              <h3 class="tarjeta-titulo-interno" style="color: #674831; font-size: 1.3rem; margin-bottom: 10px; font-weight: bold;">Antecedentes y Detonante</h3>
+              
+              <p class="card-texto" style="margin-bottom: 12px;">
+                Las duras condiciones impuestas a Alemania en el Tratado de Versalles tras la Primera Guerra Mundial dejaron una economía devastada y un profundo resentimiento social. Esto facilitó el ascenso de regímenes totalitarios, como el nazismo de Adolf Hitler en Alemania y el fascismo de Benito Mussolini en Italia, basados en el nacionalismo extremo y el expansionismo territorial.
+              </p>
+
+              <h4 style="color: #825A3C; font-size: 1rem; margin-bottom: 5px; font-weight: bold;">El Detonante:</h4>
+              <p class="card-texto" style="margin-bottom: 12px;">
+                El conflicto estalló formalmente el 1 de septiembre de 1939.
+              </p>
+
+              <h4 style="color: #825A3C; font-size: 1rem; margin-bottom: 5px; font-weight: bold;">Consecuencia Inmediata:</h4>
+              <p class="card-texto">
+                Alemania invadió Polonia utilizando la estrategia de la "guerra relámpago", provocando que Gran Bretaña y Francia le declararan la guerra dos días después.
+              </p>
+            </div>
+          </article>
+          <article class="card" id="card-2">
+            <div class="card-imagen-contenedor">
+              <img
+                src="Imagenes/img segunda/bloques.webp"
+                alt="Descripción de la imagen de la tarjeta 2"
+                class="card-imagen"
+              >
+            </div>
+
+            <div class="card-contenido">
+              <h3 class="tarjeta-titulo-interno" style="color: #674831; font-size: 1.3rem; margin-bottom: 10px; font-weight: bold;">Bloques en Conflicto</h3>
+              
+              <p class="card-texto" style="margin-bottom: 12px;">
+                La guerra movilizó a más de 100 millones de soldados y dividió a las naciones en dos grandes alianzas militares opuestas.
+              </p>
+
+              <h4 style="color: #825A3C; font-size: 1rem; margin-bottom: 5px; font-weight: bold;">1. Las Potencias del Eje:</h4>
+              <ul style="margin-left: 20px; margin-bottom: 12px; list-style-type: disc;">
+                <li>Alemania</li>
+                <li>Italia</li>
+                <li>Japón</li>
+              </ul>
+
+              <h4 style="color: #825A3C; font-size: 1rem; margin-bottom: 5px; font-weight: bold;">2. Los Aliados:</h4>
+              <ul style="margin-left: 20px; margin-bottom: 12px; list-style-type: disc;">
+                <li>Gran Bretaña</li>
+                <li>Francia</li>
+                <li>Unión Soviética (URSS)</li>
+                <li>Estados Unidos (incorporado tras el ataque a Pearl Harbor en 1941)</li>
+                <li>China</li>
+              </ul>
+
+              <h4 style="color: #825A3C; font-size: 1rem; margin-bottom: 5px; font-weight: bold;">Impacto Global:</h4>
+              <p class="card-texto">
+                Este enfrentamiento total involucró frentes simultáneos en Europa, Asia, África y los océanos Atlántico y Pacífico.
+              </p>
+            </div>
+          </article>
+          <article class="card" id="card-3">
+            <div class="card-imagen-contenedor">
+              <img
+                src="Imagenes/img segunda/holocausto.jpg"
+                alt="Descripción de la imagen de la tarjeta 3"
+                class="card-imagen"
+              >
+            </div>
+
+            <div class="card-contenido">
+              <h3 class="tarjeta-titulo-interno" style="color: #674831; font-size: 1.3rem; margin-bottom: 10px; font-weight: bold;">Holocausto y Guerra Total</h3>
+              
+              <p class="card-texto" style="margin-bottom: 12px;">
+                La Segunda Guerra Mundial introdujo el concepto de "guerra total", donde la distinción entre civiles y militares desapareció debido a los bombardeos masivos sobre ciudades de ambos bandos.
+              </p>
+
+              <h4 style="color: #825A3C; font-size: 1rem; margin-bottom: 5px; font-weight: bold;">El Holocausto:</h4>
+              <p class="card-texto" style="margin-bottom: 12px;">
+                Fue el genocidio sistemático perpetrado por el régimen nazi, resultando en el asesinato de seis millones de judíos y millones de personas de otros grupos perseguidos (gitanos, personas con discapacidad, disidentes políticos) en campos de concentración y exterminio.
+              </p>
+
+              <h4 style="color: #825A3C; font-size: 1rem; margin-bottom: 5px; font-weight: bold;">Desarrollo Tecnológico:</h4>
+              <p class="card-texto">
+                El uso industrial de la ciencia y la tecnología militar transformó el conflicto en el más mortífero y cruel de la historia humana.
+              </p>
+            </div>
+          </article>
+          <article class="card" id="card-4">
+            <div class="card-imagen-contenedor">
+              <img
+                src="Imagenes/img segunda/fin.jpg"
+                alt="Descripción de la imagen de la tarjeta 4"
+                class="card-imagen"
+              >
+            </div>
+
+            <div class="card-contenido">
+              <h3 class="tarjeta-titulo-interno" style="color: #674831; font-size: 1.3rem; margin-bottom: 10px; font-weight: bold;">Consecuencias y Nuevo Orden</h3>
+              
+              <p class="card-texto" style="margin-bottom: 12px;">
+                La guerra terminó en 1945 con la rendición incondicional de Alemania en mayo y de Japón en septiembre, este último tras el lanzamiento de las bombas atómicas sobre Hiroshima y Nagasaki por parte de EE. UU.
+              </p>
+
+              <h4 style="color: #825A3C; font-size: 1rem; margin-bottom: 5px; font-weight: bold;">Principales secuelas:</h4>
+              <ul style="margin-left: 20px; margin-bottom: 12px; list-style-type: disc;">
+                <li><strong>Pérdidas humanas:</strong> Se estima un saldo de entre 50 y 70 millones de muertes.</li>
+                <li><strong>Fundación de la ONU (1945):</strong> Creada para reemplazar a la fracasada Sociedad de Naciones y prevenir futuros conflictos globales.</li>
+                <li><strong>Geopolítica:</strong> Europa perdió su hegemonía global, quedando dividida por el "Telón de Acero".</li>
+              </ul>
+
+              <h4 style="color: #825A3C; font-size: 1rem; margin-bottom: 5px; font-weight: bold;">La Guerra Fría:</h4>
+              <p class="card-texto">
+                Se consolidó un nuevo orden bipolar liderado por dos superpotencias con ideologías opuestas: Estados Unidos (capitalista) y la Unión Soviética (comunista).
+              </p>
+            </div>
+          </article>
+          </div>
+        </div>
+    </section>
+
+
+<!-- ========== FIN TARJETA 4 ========== -->
+         
+
+          <!-- AGREGA MÁS TARJETAS COPIANDO UN BLOQUE <article class="card"> -->
+
+        </div>
+        <!-- Fin de la cuadrícula de tarjetas -->
+
+      </div>
+      <!-- Fin del contenedor de la sección -->
+
+    </section>
+
+    <!-- ========== FIN DE LA SECCIÓN DE TARJETAS ========== -->
+
+
+    <!-- ========================================================
+         SECCIÓN DE BOTONES DE NAVEGACIÓN
+         Botón para regresar a la página principal (index) y
+         2 botones adicionales para otras páginas HTML.
+         NO son botones tipo imagen; son botones de texto.
+    ========================================================= -->
+    <section id="seccion-botones-nav" class="seccion">
+
+      <div class="seccion-contenedor">
+
+        <!-- Título de la sección (opcional) -->
+        <!-- ELIMINA este <h2> si no quieres título sobre los botones -->
+        <h2 class="titulo-seccion">Regresa o sigue con más contenido</h2>
+
+        <!-- Contenedor de los 3 botones en fila -->
+        <div class="botones-nav-grupo">
+
+          <!-- ============================================================
+               BOTÓN 1: REGRESAR A LA PÁGINA PRINCIPAL
+               Tiene estilo diferenciado para destacar que es "volver".
+               CAMBIA "index.html" por la ruta de tu página principal.
+          ============================================================ -->
+          <a href="index.html" class="btn btn-regresar" id="btn-inicio">
+            &#8592; Regresar al Inicio
+            <!-- &#8592; es el símbolo ← (flecha izquierda) -->
+            <!-- CAMBIA "index.html" por tu página principal -->
+            <!-- CAMBIA el texto "Regresar al Inicio" si quieres otro mensaje -->
+          </a>
+
+          <!-- ============================================================
+               BOTÓN 2: ENLACE A OTRA PÁGINA HTML
+               CAMBIA "pagina-3.html" por la ruta de tu segunda página.
+               CAMBIA el texto del botón por el nombre de esa página.
+          ============================================================ -->
+          <a href="fuentes.html" class="btn" id="btn-pagina-3">
+            La investigación documental de fuentes históricas
+            <!-- ▲ CAMBIA "pagina-3.html" por la página de destino -->
+            <!-- ▲ CAMBIA el texto por el nombre de tu página -->
+          </a>
+
+          <!-- ============================================================
+               BOTÓN 3: ENLACE A OTRA PÁGINA HTML
+               CAMBIA "pagina-4.html" por la ruta de tu tercera página.
+               CAMBIA el texto del botón por el nombre de esa página.
+          ============================================================ -->
+          <a href="primera.html" class="btn" id="btn-pagina-4">
+            Primera Guerra Mundial
+            <!-- ▲ CAMBIA "pagina-4.html" por la página de destino -->
+            <!-- ▲ CAMBIA el texto por el nombre de tu página -->
+          </a>
+
+        </div>
+        <!-- Fin del grupo de botones -->
+
+      </div>
+      <!-- Fin del contenedor de la sección de botones -->
+
+    </section>
+    <!-- ========== FIN DE LA SECCIÓN DE BOTONES DE NAVEGACIÓN ========== -->
+
+
+  </main>
+  <!-- ========== FIN DEL CONTENIDO PRINCIPAL ========== -->
+
+
+  <!-- ==========================================================
+       PIE DE PÁGINA (FOOTER)
+       Franja inferior con contacto, redes sociales y copyright.
+       Corresponde al footer del wireframe.
+  =========================================================== -->
+  <footer id="pie-de-pagina">
+
+
+   
+      <!-- Fin del bloque de redes sociales -->
+
+      <!-- ---- BLOQUE 3: COPYRIGHT ---- -->
+      <!-- CAMBIA el año y el nombre del sitio -->
+      <div class="footer-copyright">
+        <p>
+          Copyright &copy; 2026 Fernanda Mendez 
+          <!-- ▲ CAMBIA 2026 por el año actual -->
+          <!-- &copy; es el símbolo © -->
+        </p>
+        <!-- CAMBIA "Mi Sitio Web" por el nombre de tu sitio si quieres añadirlo -->
+      </div>
+      <!-- Fin del copyright -->
+
+    </div>
+    <!-- Fin del contenedor del footer -->
+
+  </footer>
+  <!-- ========== FIN DEL PIE DE PÁGINA ========== -->
+
+
+  <!-- ==========================================================
+       JAVASCRIPT
+       Controla el carrusel y el menú hamburger.
+       Siempre al final del <body> para no retrasar la carga.
+  =========================================================== -->
+  <script>
+
+    /* ============================================================
+       VARIABLES DEL CARRUSEL
+    ============================================================ */
+
+    // Índice del slide actualmente visible (empieza en 0)
+    let diapositivaActual = 0;
+
+    // Referencia a la pista deslizable del carrusel
+    const pista = document.getElementById('carrusel-pista');
+
+    // Lista de todos los puntos indicadores
+    const puntos = document.querySelectorAll('.carrusel-punto');
+
+    // Total de diapositivas en el carrusel
+    const totalDiapositivas = document.querySelectorAll('.carrusel-diapositiva').length;
+
+
+    /* ============================================================
+       FUNCIÓN: moverCarrusel(direccion)
+       Avanza (+1) o retrocede (-1) el carrusel.
+       Se llama desde los botones de flecha ‹ y ›.
+    ============================================================ */
+    function moverCarrusel(direccion) {
+      diapositivaActual += direccion;
+
+      // Si pasa del último slide, vuelve al primero
+      if (diapositivaActual >= totalDiapositivas) {
+        diapositivaActual = 0;
+      }
+
+      // Si va antes del primer slide, salta al último
+      if (diapositivaActual < 0) {
+        diapositivaActual = totalDiapositivas - 1;
+      }
+
+      actualizarCarrusel(); // Aplica el cambio visual
+    }
+
+
+    /* ============================================================
+       FUNCIÓN: irADiapositiva(indice)
+       Salta directamente a una diapositiva al hacer clic en un punto.
+    ============================================================ */
+    function irADiapositiva(indice) {
+      diapositivaActual = indice;
+      actualizarCarrusel();
+    }
+
+
+    /* ============================================================
+       FUNCIÓN: actualizarCarrusel()
+       Mueve la pista y actualiza el punto activo.
+    ============================================================ */
+    function actualizarCarrusel() {
+      // Desplaza la pista: slide 0 → 0%, slide 1 → -100%, etc.
+      pista.style.transform = `translateX(-${diapositivaActual * 100}%)`;
+
+      // Actualiza los puntos: quita "activo" de todos, agrega al actual
+      puntos.forEach(function(punto, i) {
+        punto.classList.toggle('activo', i === diapositivaActual);
+      });
+    }
+
+
+    /* ============================================================
+       AUTOPLAY DEL CARRUSEL
+       Cambia de slide automáticamente cada 4 segundos.
+       CAMBIA 4000 para ajustar el tiempo (en milisegundos).
+       ELIMINA o COMENTA estas líneas para desactivar el autoplay.
+    ============================================================ */
+    setInterval(function() {
+      moverCarrusel(1); // Avanza al siguiente slide
+    }, 4000);
+    /* ▲ CAMBIA 4000 por el tiempo entre slides que prefieras */
+
+
+    /* ============================================================
+       FUNCIÓN: toggleMenuMovil()
+       Muestra u oculta el menú hamburger en dispositivos móviles.
+       Se llama al hacer clic en el botón ≡.
+    ============================================================ */
+    function toggleMenuMovil() {
+      // Obtiene el elemento del menú móvil
+      const menuMovil = document.getElementById('menu-movil');
+
+      // Obtiene el botón hamburger para actualizar su estado accesible
+      const btnHamburger = document.getElementById('hamburger-btn');
+
+      // Alterna la clase "abierto" (muestra u oculta el menú)
+      menuMovil.classList.toggle('abierto');
+
+      // Actualiza el atributo aria-expanded para accesibilidad
+      const estaAbierto = menuMovil.classList.contains('abierto');
+      btnHamburger.setAttribute('aria-expanded', estaAbierto);
+    }
+
+
+    /* ============================================================
+       CERRAR MENÚ MÓVIL AL HACER CLIC FUERA DE ÉL
+       Si el usuario hace clic en cualquier parte de la página
+       fuera del header, el menú hamburger se cierra.
+    ============================================================ */
+    document.addEventListener('click', function(evento) {
+      const menuMovil   = document.getElementById('menu-movil');
+      const btnHamburger = document.getElementById('hamburger-btn');
+      const encabezado  = document.getElementById('encabezado-principal');
+
+      // Si el clic fue fuera del encabezado, cierra el menú
+      if (!encabezado.contains(evento.target)) {
+        menuMovil.classList.remove('abierto');
+        btnHamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+  </script>
+  <!-- ========== FIN DEL JAVASCRIPT ========== -->
+
+
+</body>
+<!-- ========== FIN DEL CUERPO ========== -->
+
+</html>
+<!-- ========== FIN DEL DOCUMENTO HTML ========== -->
